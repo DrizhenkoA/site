@@ -1,0 +1,949 @@
+@font-face {
+    font-family: 'Suisse Intl';
+    src: url('./fonts/SuisseIntl-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+}
+
+
+.bg-circle {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(255, 0, 0, 0.5) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 5s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.05;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.3);
+    opacity: 0.1;
+  }
+}
+
+
+/* .cursor-follow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  backdrop-filter: blur(2px);
+} */
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: black;
+    /* opacity: 0; */
+    /* animation: Body 0.5s ease forwards; */
+}
+/* @keyframes Body {
+    to { opacity: 3; }
+} */
+
+::selection {
+    background: #F4FD78;
+    color: black;
+}
+
+.background {
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+.background img {
+    width: 80%;
+    height: auto;
+    transition: 0.3s;
+}
+
+
+.logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: red;
+    font-size: 40px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-shadow: 0 0 5px red, 0 0 15px red, 0 0 20px darkred;
+    user-select: none;
+    opacity: 0;
+    animation: logoIn 1s forwards;
+}
+@keyframes logoIn {
+  to {
+    opacity: 1;
+  }
+}
+
+
+.logoInfo a{
+    position: fixed;
+    top: 5%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: red;
+    font-size: 40px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    z-index: 1;
+    text-shadow: 0 0 5px red, 0 0 15px red, 0 0 20px darkred;
+    transition: color 0.5s ease, text-shadow 0.5s ease;
+    user-select: none;
+}
+
+.logoInfo a:hover {
+    color: #F4FD78;
+    text-shadow: 0 0 5px #F4FD78, 0 0 15px #F4FD78, 0 0 20px #F4FD78;
+}
+
+
+.glitch {
+    position: fixed;
+    top: 95%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: red;
+    z-index: 10;
+    transition: font-size 0.3s ease;
+    padding: 30px 30px;
+    z-index: 3;
+    user-select: none;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    color: red;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    visibility: hidden;
+    clip-path: rect(0, 0, 0, 0);
+    transition: opacity 0.2s ease;
+    padding: 30px 30px; /* больше пространства внутри */
+}
+
+.glitch:hover {
+  color: transparent;
+}
+
+.glitch:hover::before,
+.glitch:hover::after {
+  opacity: 1;
+  visibility: visible;
+
+}
+
+.glitch:hover::before {
+  clip-path: rect(0, 9999px, 50%, 0);
+  animation: glitchTop 0.3s infinite linear;
+}
+
+.glitch:hover::after {
+    clip-path: rect(50%, 9999px, 100%, 0);
+    animation: glitchBottom 0.3s infinite linear;
+}
+
+@keyframes glitchTop {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, -2px); }
+  40% { transform: translate(-2px, 2px); }
+  60% { transform: translate(2px, -2px); }
+  80% { transform: translate(2px, 2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes glitchBottom {
+  0% { transform: translate(0); }
+  20% { transform: translate(2px, -1px); }
+  40% { transform: translate(-1px, 1px); }
+  60% { transform: translate(1px, 1px); }
+  80% { transform: translate(-1px, -1px); }
+  100% { transform: translate(0); }
+}
+
+.info a,
+.about a,
+.gallery a,
+.shop a {
+    position: absolute;
+    top: 95%;
+    left: 98%;
+    transform: translate(-50%, -50%);
+    color: red;
+    font-size: 10px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+.info a { top: 5%; left: 93% }
+.about a { top: 5%; left: 88% }
+.gallery a { top: 5%; left: 82% }
+.shop a {top: 5%; left: 77% }
+
+.info a:hover,
+.about a:hover,
+.gallery a:hover,
+.shop a:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    text-shadow: 0 0 50px rgb(255, 255, 255, 0.7);
+}
+
+
+.info a::after,
+.about a::after,
+.gallery a::after,
+.shop a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 5px;
+    width: 0;
+    background-color: #F4FD78;
+    transition: width 0.5s ease;
+}
+
+
+.info a:hover::after,
+.about a:hover::after,
+.gallery a:hover::after,
+.shop a:hover::after {
+    width: 100%;
+}
+
+/* переключение цвета фона */
+.toggle-label {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: white;
+    margin: 20px auto;
+    top: 2%;
+    left: 98%;
+    user-select: none;
+    transition: transform 0.3s ease;
+}
+
+.toggle-label:hover {
+    transform:scale(1.5) rotate(45deg);
+    box-shadow: 0 0 50px rgb(255, 255, 255, 0.5);
+}
+
+.mail a,
+.tel a,
+.telegram a,
+.instagram a,
+.vk a,
+.steam a,
+.followish a {
+    display: inline-block;
+    position: absolute;
+    left: 3%;
+    transform: translate(-50%, -50%);
+    color: red;
+    font-size: 39px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+}
+
+.mail a { top: 32%; left: 11%; }
+.tel a { top: 38%; left: 12%; }
+.telegram a { top: 50%; }
+.instagram a { top: 56%; }
+.vk a { top: 62%; }
+.steam a { top: 68%; }
+.followish a { top: 74%; }
+
+.mail a::after,
+.tel a::after,
+.telegram a::after,
+.instagram a::after,
+.vk a::after,
+.steam a::after,
+.followish a::after
+ {
+    content: '';
+    position: fixed;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    height: 32px;
+    width: 0;
+    background-color: #F4FD78;
+    transition: width 0.5s ease;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.mail a:hover::after,
+.tel a:hover::after,
+.telegram a:hover::after,
+.instagram a:hover::after,
+.vk a:hover::after,
+.steam a:hover::after,
+.followish a:hover::after {
+    width: 98vw;
+}
+
+/* gallery */
+
+.photo1 img{
+    position: absolute;
+    width: 550px;
+    height: auto;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: grayscale(100%);
+    transition: filter 0.5s ease,
+                box-shadow 1s ease;
+}
+
+.photo1:hover img,
+.photo2:hover img,
+.photo3:hover img,
+.photo4:hover img,
+.photo5:hover img {
+    filter: grayscale(0%);
+    box-shadow: 0 50px 100px rgba(255, 255, 255, 0.2);
+}
+
+.photo1Info a {
+    position: absolute;
+    top: 98%;
+    left: 49%;
+    transform: translate(-50%, -50%);
+    color: red;
+    font-size: 15px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+}
+
+
+.photo2 img{
+    position: absolute;
+    width: 500px;
+    height: auto;
+    top: 150%;
+    left: 85%;
+    transform: translate(-50%, -50%);
+    filter: grayscale(100%);
+    transition: filter 0.5s ease,
+                box-shadow 1s ease;
+}
+
+.photo2Info a {
+    position: absolute;
+    top: 190%;
+    left: 78%;
+    transform: translate(-50%, -50%);
+    color: red;
+    font-size: 15px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+}
+
+.photo3 img{
+
+    position: absolute;
+    width: 400px;
+    height: auto;
+    top: 250%;
+    left: 13%;
+    transform: translate(-50%, -50%);
+    filter: grayscale(100%);
+    transition: filter 0.5s ease,
+                box-shadow 1s ease;
+}
+
+.photo3Info a {
+    position: absolute;
+    top: 291%;
+    left: 13%;
+    transform: translate(-50%, -50%);
+    color: red;
+    font-size: 14px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+}
+
+.photo4 img{
+
+    position: absolute;
+    width: 600px;
+    height: auto;
+    top: 370%;
+    left: 82%;
+    transform: translate(-50%, -50%);
+    filter: grayscale(100%);
+    transition: filter 0.5s ease,
+                box-shadow 1s ease;
+}
+
+.photo4Info a {
+    position: absolute;
+    top: 423%;
+    left: 78%;
+    transform: translate(-50%, -50%);
+    color: red;
+    font-size: 15px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+}
+
+.photo5 img{
+    position: absolute;
+    width: 600px;
+    height: auto;
+    top: 490%;
+    left: 19%;
+    transform: translate(-50%, -50%);
+    filter: grayscale(100%);
+    transition: filter 0.5s ease,
+                box-shadow 1s ease;
+}
+
+.photo5Info a {
+    position: absolute;
+    top: 531%;
+    left: 4%;
+    transform: translate(-50%, -50%);
+    color: red;
+    font-size: 15px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    animation: glitchTop2 0.3s infinite linear;
+}
+
+@keyframes glitchTop2 {
+    0% { transform: translate(0); color: blue; }
+    20% { transform: translate(2px, -1px); color: red; }
+    40% { transform: translate(-1px, 1px); color: red; }
+    60% { transform: translate(1px, 1px); color: red; }
+    80% { transform: translate(-1px, -1px); color: red; }
+    100% { transform: translate(0); color: black; }
+}
+
+
+
+/*about page  *//*  *//*  *//*  *//*  *//*  *//*  *//*  *//*  *//*  *//*  */
+.aboutOne h1,
+.aboutTwo h1,
+.aboutThree h1,
+.aboutFour h1,
+.aboutFive h1,
+.aboutSix h1 {
+    position: absolute;
+    font-size: 20px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: red;
+    transition: color 0.5s ease, text-shadow 0.5s ease;
+    user-select: none;
+}
+
+.aboutOne h1 { top: 15%; left: 35% }
+.aboutTwo h1 { top: 15%; left: 65% }
+.aboutThree h1 { top: 65%; left: 35% }
+.aboutFour h1 { top: 65%; left: 65% }
+.aboutFive h1 { top: 115%; left: 35% }
+.aboutSix h1 {top: 115%; left: 65% }
+
+.aboutOne h1:hover,
+.aboutTwo h1:hover,
+.aboutThree h1:hover,
+.aboutFour h1:hover,
+.aboutFive h1:hover,
+.aboutSix h1:hover {
+    color: #F4FD78;
+    text-shadow: 0 0 5px #F4FD78, 0 0 15px #F4FD78, 0 0 20px #F4FD78;
+}
+
+.aboutInfo h1{
+    position: absolute;
+    top: 15%;
+    left: 1%;
+    font-size: 20px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: red;
+}
+
+.aboutHype h1{
+    position: absolute;
+    top: 65%;
+    left: 1%;
+    font-size: 20px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: red;
+}
+
+.aboutTitle h1{
+    position: absolute;
+    top: 115%;
+    left: 1%;
+    font-size: 20px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    color: red;
+}
+
+/*  *//*  *//*  *//*  *//*  *//*  *//*  *//*  *//*  *//*  *//*  *//*  *//*  *//*  *//*  *//*  */
+
+.aboutOneText h1{
+    position: absolute;
+    top: 25%;
+    left: 35%;
+    font-size: 20px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: red;
+    line-height: 20px;
+}
+
+
+.aboutTwoText h1{
+    position: absolute;
+    top: 25%;
+    left: 65%;
+    font-size: 20px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: red;
+    line-height: 20px;
+}
+.aboutTwoText h1:hover {
+    animation: rotate 1s forwards;
+}
+@keyframes rotate {
+    to { rotate: 3deg;}
+}
+
+.aboutThreeText h1{
+    position: absolute;
+    top: 75%;
+    left: 35%;
+    font-size: 20px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: red;
+    line-height: 20px;
+}
+
+.aboutFourText h1{
+    position: absolute;
+    top: 75%;
+    left: 65%;
+    font-size: 20px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: red;
+    line-height: 20px;
+}
+
+
+/* shop  *//* shop  *//* shop  *//* shop  *//* shop  *//* shop  *//* shop  *//* shop  *//* shop  */
+
+
+.shop1 {
+    position: relative;
+    width: 800px;
+    height: auto;
+    margin: 0 auto;
+    top: 55%;
+    transform: translateY(-135%);
+}
+
+.shop1 img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hover-zone {
+    position: absolute;
+    top: 0%;
+    height: 100%;
+    width: 33.3333%;
+    cursor: default;
+    /* background-color: rgba(255, 0, 0, 0.2); */
+}
+
+.zone-2 { left: 0; }
+.zone-3 { left: 33.3333%; }
+.zone-4 { left: 66.6666%; }
+
+
+.shop1Info h1 {
+    position: absolute;
+    top: 85%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: red;
+    font-size: 30px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+}
+
+.shop2 img {
+    position: absolute;
+    width: 600px;
+    height: auto;
+    top: 150%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.shop2Info h1,h2 {
+    position: absolute;
+    top: 200%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: red;
+    font-size: 30px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+}
+
+
+/* shortsbuypage */
+
+.shorts img {
+    position: absolute;
+    width: 500px;
+    height: auto;
+    top: 55%;
+    left: 35%;
+    transform: translate(-50%, -50%);
+}
+
+.shortspagetitle h1{
+    position: absolute;
+    top: 16%;
+    left: 50%;
+    font-size: 20px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: red;
+    line-height: 20px;
+}
+
+.shortspagetitle a {
+    transition: color 0.5s ease, text-shadow 0.5s ease;
+}
+
+.shortspagetitle a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 5px #ffffff, 0 0 25px #ffffff, 0 0 20px #ffffff;
+}
+
+.shortspageprice h1{
+    position: absolute;
+    top: 26%;
+    left: 50%;
+    font-size: 20px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: red;
+    line-height: 20px;
+}
+
+.shortsbuy h1{
+    position: absolute;
+    top: 65%;
+    left: 50%;
+    font-size: 20px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: red;
+    line-height: 20px;
+}
+
+
+.shortssizerecomendation h1{
+    position: absolute;
+    top: 90%;
+    left: 50%;
+    font-size: 20px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: red;
+    line-height: 20px;
+    
+}
+
+.shortsbuysize h1{
+    position: absolute;
+    top: 95%;
+    left: 50%;
+    font-size: 20px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: red;
+    line-height: 20px;
+}
+
+.shortsdelivery h1{
+    position: absolute;
+    top: 115%;
+    left: 50%;
+    font-size: 20px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: red;
+    line-height: 20px;
+}
+
+
+.size-selector {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.circle-option:hover {
+    color: #ffffff;
+    text-shadow: 0 0 5px #ffffff, 0 0 25px #ffffff, 0 0 20px #ffffff;
+}
+
+.circle-option {
+    display: flex;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 20px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 600;
+    color: red;
+}
+
+.circle-option input[type="radio"] {
+    display: none;
+}
+
+.circle {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+}
+
+.circle-option input[type="radio"]:checked + .circle {
+    background-color: red; /* цвет при выборе */
+}
+
+
+.buybutton {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    width: 140px;
+    height: 50px;
+    background-color: red;
+    border-radius: 5%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: box-shadow 0.5s ease;
+}
+
+.buybutton:hover {
+    box-shadow: 0 0 5px #F4FD78, 0 0 25px #F4FD78, 0 0 25px #F4FD78;
+}
+
+
+.buybutton a {
+    display: block;
+    font-size: 25px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: rgb(0, 0, 0);
+    text-align: center;
+    text-decoration: none;
+}
+
+.shortsMoreTovars h1{
+    position: absolute;
+    top: 135%;
+    left: 22%;
+    font-size: 20px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: red;
+    line-height: 20px;
+}
+
+.holder img {
+    position: absolute;
+    width: 400px;
+    height: auto;
+    top: 160%;
+    left: 32%;
+    transform: translate(-50%, -50%);
+}
+
+.shortsMoreTovarsHolder h1{
+    position: absolute;
+    top: 175%;
+    left: 23%;
+    font-size: 20px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: red;
+    line-height: 20px;
+}
+
+/* error */
+
+.logoInfoError a{
+    position: fixed;
+    top: 7%;
+    left: 12%;
+    transform: translate(-50%, -50%);
+    color: #F4FD78;
+    font-size: 40px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    z-index: 1;
+    text-shadow: 0 0 5px #F4FD78, 0 0 15px #F4FD78, 0 0 20px #F4FD78;
+    transition: color 0.5s ease, text-shadow 0.5s ease;
+    user-select: none;
+}
+
+.errorbackground img {
+    position: fixed;
+    width: 1600px;
+    height: auto;
+    top: 55%;
+    left: 70%;
+    transform: translate(-50%, -50%);
+}
+
+.ErrorTitle h1 {
+    position: absolute;
+    top: 30%;
+    left: 20%;
+    transform: translate(-50%, -50%);
+    color: red;
+    font-size: 200px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    user-select: none;
+}
+
+.ErrorTitle2 h1 {
+    position: absolute;
+    top: 30%;
+    left: 47%;
+    transform: translate(-50%, -50%);
+    color: red;
+    font-size: 40px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    user-select: none;
+}
+
+.ErrorTitle3 a {
+    position: absolute;
+    top: 6%;
+    left: 33%;
+    transform: translate(-50%, -50%);
+    color: red;
+    font-size: 100px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    user-select: none;
+}
+
+.ErrorTitle4 a {
+    position: absolute;
+    top: 7%;
+    left: 52%;
+    transform: translate(-50%, -50%);
+    color: red;
+    font-size: 40px;
+    font-family: 'Suisse Intl', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    user-select: none;
+}

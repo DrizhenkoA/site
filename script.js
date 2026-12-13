@@ -71,10 +71,10 @@ const dateElement = document.getElementById("glitch");
 //shop
 
 const mainImage = document.getElementById("mainImage");
-const defaultImage = "iphone1.png";
+const defaultImage = "iphone1.jpg";
 
 function changeImage(zone) {
-  mainImage.src = `iphone${zone}.png`;
+  mainImage.src = `iphone${zone}.jpg`;
 }
 
 document.querySelector('.shop1').addEventListener('mouseleave', () => {
